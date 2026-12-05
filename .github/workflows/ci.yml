@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile-check Blender add-on Python sources
+        run: python3 -m py_compile discratcher_bridge/__init__.py discratcher_bridge/headless_export.py
+
+      - name: Verify GPL-3.0-or-later license and SPDX headers
+        run: |
+          test -s LICENSE
+          grep -q "GNU GENERAL PUBLIC LICENSE" LICENSE
+          grep -q "SPDX-License-Identifier: GPL-3.0-or-later" discratcher_bridge/__init__.py
+          grep -q "SPDX-License-Identifier: GPL-3.0-or-later" discratcher_bridge/headless_export.py
+
+      - name: Verify release zip packaging structure
+        run: |
+          python3 - <<'PY'
+          import os, zipfile
+          os.makedirs("dist", exist_ok=True)
+          out_zip = os.path.join("dist", "discratcher-blender-bridge.zip")
+          with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+              zf.write("discratcher_bridge/__init__.py", "discratcher_bridge/__init__.py")
+              zf.write("discratcher_bridge/headless_export.py", "discratcher_bridge/headless_export.py")
+              zf.write("LICENSE", "discratcher_bridge/LICENSE")
+          with zipfile.ZipFile(out_zip, "r") as zf:
+              names = set(zf.namelist())
+              expected = {
+                  "discratcher_bridge/__init__.py",
+                  "discratcher_bridge/headless_export.py",
+                  "discratcher_bridge/LICENSE",
+              }
+              assert expected == names, f"Unexpected zip contents: {names}"
+          print("ZIP_PACK_OK", sorted(names))
+          PY
