@@ -30,14 +30,16 @@ Blender 4.0–4.5+ add-on for exporting textured 3D models (GLB), transparent RG
 
 ## 安裝方式 / Installation
 
-### 方式 A：從 GitHub Releases 安裝（推薦）
-1. 前往 [Releases](https://github.com/whoiswei114514/discratcher-blender-bridge/releases) 下載 `discratcher-blender-bridge-v1.0.0.zip`。
-2. 開啟 Blender 4.0 – 4.5+，進入 **Edit > Preferences > Add-ons > Install from Disk...**（右上角下拉選單）。
-3. 選擇下載的 `.zip` 檔，勾選啟用 **Import-Export: Discratcher Bridge**。
-4. 在 3D 檢視區按 **`N`** 鍵展開側邊欄，切換至 **Discratcher** 分頁即可使用。
+### 方式 A：在 Discratcher 外掛管理器中一鍵安裝（推薦）
+1. 在 Discratcher 的 **設定 > 外部外掛程式** 中貼入 `whoiswei114514/discratcher-blender-bridge`（或本倉庫 GitHub URL／Release `.zip`），點擊 **安裝**（或在離線環境點擊 **安裝 ZIP…**）。
+2. 點擊外掛卡片內的 **安裝 Blender 外掛程式**，Discratcher 會自動偵測 `blender.exe`／`Blender.app` 並將外掛部署與啟用到對應的 Blender 版本目錄。
+3. 可直接在卡片內點擊 **啟動 Blender**，或將 `.blend` 工程檔直接拖曳／開啟至 Discratcher 進行無頭匯入。
 
-### 方式 B：透過 Discratcher 內建設定頁一鍵安裝
-在 Discratcher（`feat/blender-mcp-suite` 版本）的「設定 > Blender 聯動」卡片中指定 `blender.exe`，點擊 **一鍵安裝／更新附加元件** 即可自動將外掛安裝到對應 Blender 版本目錄。
+### 方式 B：從 GitHub Releases 手動安裝至 Blender
+1. 前往 [Releases](https://github.com/whoiswei114514/discratcher-blender-bridge/releases) 下載最新版本壓縮包（如 `discratcher-blender-bridge-v1.1.0.zip`）並解壓。
+2. 開啟 Blender 4.0 – 4.5+，進入 **Edit > Preferences > Add-ons > Install from Disk...**（右上角下拉選單）或將 `discratcher_bridge` 目錄複製到 Blender 的 `scripts/addons/`。
+3. 勾選啟用 **Import-Export: Discratcher Bridge**。
+4. 在 3D 檢視區按 **`N`** 鍵展開側邊欄，切換至 **Discratcher** 分頁即可使用。
 
 ---
 

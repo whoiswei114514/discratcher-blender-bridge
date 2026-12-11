@@ -1,0 +1,85 @@
+{
+  "apiVersion": 1,
+  "id": "discratcher-blender-bridge",
+  "name": "Blender Bridge",
+  "nameZh": "Blender 实时联动插件",
+  "version": "1.1.0",
+  "license": "GPL-3.0-or-later",
+  "author": "whoiswei114514",
+  "repository": "https://github.com/whoiswei114514/discratcher-blender-bridge",
+  "description": "One-click 3D model, picture, animation & live-sync bridge for Blender, plus headless .blend import.",
+  "descriptionZh": "支持 Blender 3D 模型、静态图与动画序列一键导出及实时联动，并支持直接导入 .blend 工程。",
+  "platforms": ["windows", "macos", "linux"],
+  "capabilities": ["3dModel", "picture", "animation", "liveSync", "fileImport"],
+  "hostApp": {
+    "label": "Blender",
+    "labelZh": "Blender",
+    "pathKind": "file",
+    "fileFilter": {
+      "name": "Blender",
+      "extensions": ["exe", "app"]
+    },
+    "detect": {
+      "windows": [
+        "%ProgramFiles%/Blender Foundation/Blender */blender.exe",
+        "%LocalAppData%/Programs/Blender Foundation/Blender */blender.exe",
+        "PATH:blender.exe"
+      ],
+      "macos": [
+        "/Applications/Blender.app/Contents/MacOS/Blender",
+        "~/Applications/Blender.app/Contents/MacOS/Blender",
+        "PATH:blender"
+      ],
+      "linux": [
+        "/usr/bin/blender",
+        "/usr/local/bin/blender",
+        "/snap/bin/blender",
+        "PATH:blender"
+      ]
+    }
+  },
+  "actions": {
+    "status": {
+      "windows": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "plugin.ps1", "status"],
+      "unix": ["python3", "plugin.py", "status"]
+    },
+    "installHostAddon": {
+      "label": "Install Blender Add-on",
+      "labelZh": "安装 Blender 插件",
+      "command": {
+        "windows": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "plugin.ps1", "install"],
+        "unix": ["python3", "plugin.py", "install"]
+      }
+    },
+    "uninstallHostAddon": {
+      "label": "Uninstall Blender Add-on",
+      "labelZh": "卸载 Blender 插件",
+      "command": {
+        "windows": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "plugin.ps1", "uninstall"],
+        "unix": ["python3", "plugin.py", "uninstall"]
+      }
+    },
+    "launch": [
+      {
+        "id": "blender",
+        "label": "Launch Blender",
+        "labelZh": "启动 Blender",
+        "command": {
+          "windows": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "plugin.ps1", "launch"],
+          "unix": ["python3", "plugin.py", "launch"]
+        }
+      }
+    ]
+  },
+  "fileImporters": [
+    {
+      "extensions": ["blend"],
+      "label": "Blender Scene (.blend)",
+      "labelZh": "Blender 工程 (.blend)",
+      "command": {
+        "windows": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "plugin.ps1", "import-file"],
+        "unix": ["python3", "plugin.py", "import-file"]
+      }
+    }
+  ]
+}

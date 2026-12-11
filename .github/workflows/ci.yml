@@ -16,13 +16,54 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Compile-check Blender add-on Python sources
-        run: python3 -m py_compile discratcher_bridge/__init__.py discratcher_bridge/headless_export.py
+      - name: Compile-check Python sources
+        run: python3 -m py_compile plugin.py discratcher_bridge/__init__.py discratcher_bridge/headless_export.py
+
+      - name: Validate PowerShell runner AST and path hygiene
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $errors = $null
+          $tokens = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile(
+              (Resolve-Path 'plugin.ps1').Path,
+              [ref]$tokens,
+              [ref]$errors
+          )
+          if ($errors -and $errors.Count -gt 0) {
+              $errors | ForEach-Object { Write-Error $_.ToString() }
+              exit 1
+          }
+          $txt = Get-Content 'plugin.ps1' -Raw
+          if ($txt -match '[DE]:\\' -or $txt -match 'C:\\Users\\') {
+              throw 'Found hardcoded local drive path in plugin.ps1'
+          }
+          Write-Output 'PWSH_AST_OK'
+
+      - name: Validate discratcher-plugin.json Schema v1 manifest
+        run: |
+          python3 - <<'PY'
+          import json
+          with open("discratcher-plugin.json", "r", encoding="utf-8") as f:
+              m = json.load(f)
+          assert m["apiVersion"] == 1
+          assert m["id"] == "discratcher-blender-bridge"
+          assert m["version"] == "1.1.0"
+          assert m["license"] == "GPL-3.0-or-later"
+          assert "status" in m["actions"]
+          assert "installHostAddon" in m["actions"]
+          assert "uninstallHostAddon" in m["actions"]
+          assert len(m["actions"]["launch"]) >= 1
+          assert any("blend" in imp["extensions"] for imp in m["fileImporters"])
+          print("MANIFEST_OK", m["id"], m["version"])
+          PY
 
       - name: Verify GPL-3.0-or-later license and SPDX headers
         run: |
           test -s LICENSE
           grep -q "GNU GENERAL PUBLIC LICENSE" LICENSE
+          grep -q "SPDX-License-Identifier: GPL-3.0-or-later" plugin.py
+          grep -q "SPDX-License-Identifier: GPL-3.0-or-later" plugin.ps1
           grep -q "SPDX-License-Identifier: GPL-3.0-or-later" discratcher_bridge/__init__.py
           grep -q "SPDX-License-Identifier: GPL-3.0-or-later" discratcher_bridge/headless_export.py
 
@@ -31,18 +72,21 @@ jobs:
           python3 - <<'PY'
           import os, zipfile
           os.makedirs("dist", exist_ok=True)
-          out_zip = os.path.join("dist", "discratcher-blender-bridge.zip")
+          out_zip = os.path.join("dist", "discratcher-blender-bridge-v1.1.0.zip")
+          files = [
+              "discratcher-plugin.json",
+              "plugin.ps1",
+              "plugin.py",
+              "LICENSE",
+              "README.md",
+              "discratcher_bridge/__init__.py",
+              "discratcher_bridge/headless_export.py",
+          ]
           with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-              zf.write("discratcher_bridge/__init__.py", "discratcher_bridge/__init__.py")
-              zf.write("discratcher_bridge/headless_export.py", "discratcher_bridge/headless_export.py")
-              zf.write("LICENSE", "discratcher_bridge/LICENSE")
+              for path in files:
+                  zf.write(path, path)
           with zipfile.ZipFile(out_zip, "r") as zf:
               names = set(zf.namelist())
-              expected = {
-                  "discratcher_bridge/__init__.py",
-                  "discratcher_bridge/headless_export.py",
-                  "discratcher_bridge/LICENSE",
-              }
-              assert expected == names, f"Unexpected zip contents: {names}"
+              assert set(files) == names, f"Unexpected zip contents: {names}"
           print("ZIP_PACK_OK", sorted(names))
           PY
