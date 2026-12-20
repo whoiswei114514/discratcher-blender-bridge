@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: LicenseRef-GPLv3-NC-1.0
 # Discratcher Bridge — single-file Blender 4.0–4.5+ add-on for exporting
 # 3D models (GLB), transparent renders, and frame sequences to Discratcher.
 

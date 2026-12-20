@@ -1,4 +1,4 @@
-﻿# SPDX-License-Identifier: GPL-3.0-or-later
+﻿# SPDX-License-Identifier: LicenseRef-GPLv3-NC-1.0
 param(
     [Parameter(Position = 0)]
     [ValidateSet('status', 'install', 'uninstall', 'launch', 'import-file')]

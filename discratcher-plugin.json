@@ -4,7 +4,7 @@
   "name": "Blender Bridge",
   "nameZh": "Blender 实时联动插件",
   "version": "1.1.0",
-  "license": "GPL-3.0-or-later",
+  "license": "LicenseRef-GPLv3-NC-1.0",
   "author": "whoiswei114514",
   "repository": "https://github.com/whoiswei114514/discratcher-blender-bridge",
   "description": "One-click 3D model, picture, animation & live-sync bridge for Blender, plus headless .blend import.",

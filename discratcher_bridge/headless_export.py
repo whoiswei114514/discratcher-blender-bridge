@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: LicenseRef-GPLv3-NC-1.0
 # Standalone headless exporter invoked by Discratcher via:
 # blender -b <file.blend> --python headless_export.py -- --kind model|picture|sequence --out <dir>
 #   [--frames 16] [--size 512] [--colour 0|1] [--tilt 8.0] [--scope VISIBLE|SELECTED]
