@@ -91,8 +91,8 @@ function Resolve-BlenderExe {
 
 function Get-BlenderMinorVersion([string]$Exe) {
     if (-not $Exe) { return $null }
-    $dir = Split-Path -LiteralPath $Exe -Parent
-    $parent = Split-Path -LiteralPath $dir -Leaf
+    $dir = [System.IO.Path]::GetDirectoryName($Exe)
+    $parent = [System.IO.Path]::GetFileName($dir)
     if ($parent -match 'Blender\s+(\d+\.\d+)') { return $matches[1] }
     try {
         $verDir = Get-ChildItem -LiteralPath $dir -Directory -ErrorAction SilentlyContinue |
