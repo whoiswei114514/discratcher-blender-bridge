@@ -58,6 +58,10 @@ Reads `<appDataDir>/bridge.json` (e.g. `%APPDATA%\dev.popcornboom.discratcher\br
 
 ---
 
+## MCP Self-Declaration
+
+This plugin self-declares `blender_import_blend`, `blender_launch`, and `discratcher://plugin/discratcher-blender-bridge/guide` inside `discratcher-plugin.json` per [Discratcher PLUGIN_SPEC](https://github.com/whoiswei114514/Discratcher/blob/main/docs/PLUGIN_SPEC.md#d-mcp-declarative-mcp-support--zero-merge-extension-contract).
+
 ## License
 
 In accordance with upstream [`POPCORNBOOM/Discratcher`](https://github.com/POPCORNBOOM/Discratcher) and Blender Python (`bpy`) API licensing, this project is licensed under **GNU General Public License v3.0 or later (`GPL-3.0-or-later`)**. See [LICENSE](./LICENSE).

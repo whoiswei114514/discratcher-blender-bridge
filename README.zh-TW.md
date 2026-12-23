@@ -58,6 +58,10 @@
 
 ---
 
+## MCP 自聲明
+
+本外掛遵循 [Discratcher PLUGIN_SPEC](https://github.com/whoiswei114514/Discratcher/blob/main/docs/PLUGIN_SPEC.zh-CN.md)，於 `discratcher-plugin.json` 中自聲明 `blender_import_blend`、`blender_launch` 與 `discratcher://plugin/discratcher-blender-bridge/guide`，供 `discratcher-mcp-plugin` 零合併自動發現。
+
 ## 開源授權
 
 本專案依循上游 [`POPCORNBOOM/Discratcher`](https://github.com/POPCORNBOOM/Discratcher) 與 Blender Python（`bpy`）API 的強傳染性授權條款要求，採用 **GNU General Public License v3.0 or later（`GPL-3.0-or-later`）** 開源。詳見 [LICENSE](./LICENSE)。

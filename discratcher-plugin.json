@@ -3,7 +3,7 @@
   "id": "discratcher-blender-bridge",
   "name": "Blender Bridge",
   "nameZh": "Blender 实时联动插件",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "license": "LicenseRef-GPLv3-NC-1.0",
   "author": "whoiswei114514",
   "repository": "https://github.com/whoiswei114514/discratcher-blender-bridge",
@@ -81,5 +81,44 @@
         "unix": ["python3", "plugin.py", "import-file"]
       }
     }
-  ]
+  ],
+  "mcp": {
+    "tools": [
+      {
+        "name": "blender_import_blend",
+        "description": "Headlessly import a .blend file into Discratcher via Blender Bridge.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "filePath": { "type": "string", "description": "Path to the .blend file." },
+            "options": { "type": "object", "description": "Optional Blender importer options." }
+          },
+          "required": ["filePath"]
+        },
+        "dispatch": { "kind": "fileImport", "filePathArg": "filePath" }
+      },
+      {
+        "name": "blender_launch",
+        "description": "Launch Blender configured with the Discratcher Bridge add-on.",
+        "inputSchema": { "type": "object", "properties": {} },
+        "dispatch": { "kind": "pluginLaunch", "target": "blender" }
+      }
+    ],
+    "resources": [
+      {
+        "uri": "discratcher://plugin/discratcher-blender-bridge/guide",
+        "name": "Blender Bridge Workflow Guide",
+        "description": "Overview of Blender add-on live sync and headless .blend import.",
+        "mimeType": "application/json",
+        "source": {
+          "kind": "inline",
+          "data": {
+            "extensions": ["blend"],
+            "sourceKeyPrefix": "blender:live:",
+            "features": ["glbModelExport", "rgbaCapture", "frameSequence", "liveSync", "headlessImport"]
+          }
+        }
+      }
+    ]
+  }
 }
