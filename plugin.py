@@ -61,6 +61,30 @@ def resolve_blender_exe():
 def get_blender_minor_version(exe):
     if not exe:
         return None
+    exe_path = Path(exe).resolve()
+    # 1. Parent folder name (e.g. "Blender 4.2")
+    m = re.search(r"Blender\s+(\d+\.\d+)", exe_path.parent.name, re.IGNORECASE)
+    if m:
+        return m.group(1)
+    # 2. Sibling <major>.<minor> directory next to binary or macOS Resources/Info.plist
+    for base in (exe_path.parent, exe_path.parent.parent / "Resources"):
+        if base.is_dir():
+            try:
+                for child in base.iterdir():
+                    if child.is_dir() and re.match(r"^\d+\.\d+$", child.name):
+                        return child.name
+            except OSError:
+                pass
+    plist_path = exe_path.parent.parent / "Info.plist"
+    if plist_path.is_file():
+        try:
+            text = plist_path.read_text(encoding="utf-8", errors="ignore")
+            m = re.search(r"CFBundleShortVersionString</key>\s*<string>\s*(\d+\.\d+)", text)
+            if m:
+                return m.group(1)
+        except OSError:
+            pass
+    # 3. Slow fallback: launch blender --version only if metadata inspection failed
     try:
         out = subprocess.check_output([exe, "--version"], stderr=subprocess.STDOUT, text=True, timeout=15)
         m = re.search(r"Blender\s+(\d+\.\d+)", out)

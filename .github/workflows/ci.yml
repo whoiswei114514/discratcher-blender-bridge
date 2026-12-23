@@ -48,7 +48,7 @@ jobs:
               m = json.load(f)
           assert m["apiVersion"] == 1
           assert m["id"] == "discratcher-blender-bridge"
-          assert m["version"] == "1.1.1"
+          assert m["version"] == "1.1.2"
           assert m["license"] == "LicenseRef-GPLv3-NC-1.0"
           assert isinstance(m.get("mcp"), dict)
           assert "status" in m["actions"]
@@ -74,7 +74,7 @@ jobs:
           python3 - <<'PY'
           import os, zipfile
           os.makedirs("dist", exist_ok=True)
-          out_zip = os.path.join("dist", "discratcher-blender-bridge-v1.1.1.zip")
+          out_zip = os.path.join("dist", "discratcher-blender-bridge-v1.1.2.zip")
           files = [
               "discratcher-plugin.json",
               "plugin.ps1",

@@ -87,14 +87,27 @@ function Resolve-BlenderExe {
 
 function Get-BlenderMinorVersion([string]$Exe) {
     if (-not $Exe) { return $null }
+    $dir = Split-Path -LiteralPath $Exe -Parent
+    $parent = Split-Path -LiteralPath $dir -Leaf
+    if ($parent -match 'Blender\s+(\d+\.\d+)') { return $matches[1] }
+    try {
+        $verDir = Get-ChildItem -LiteralPath $dir -Directory -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -match '^\d+\.\d+$' } |
+            Select-Object -First 1
+        if ($verDir) { return $verDir.Name }
+    } catch {}
+    try {
+        $vi = (Get-Item -LiteralPath $Exe -ErrorAction Stop).VersionInfo
+        foreach ($v in @($vi.ProductVersion, $vi.FileVersion)) {
+            if ($v -and $v -match '(\d+\.\d+)') { return $matches[1] }
+        }
+    } catch {}
     try {
         $out = & $Exe --version 2>$null | Out-String
         if ($out -match 'Blender\s+(\d+\.\d+)') {
             return $matches[1]
         }
     } catch {}
-    $parent = Split-Path (Split-Path $Exe -Parent) -Leaf
-    if ($parent -match 'Blender\s+(\d+\.\d+)') { return $matches[1] }
     return $null
 }
 
