@@ -77,10 +77,14 @@ function Resolve-BlenderExe {
         return $best
     }
 
-    $cmd = Get-Command 'blender.exe' -ErrorAction SilentlyContinue
-    if (-not $cmd) { $cmd = Get-Command 'blender' -ErrorAction SilentlyContinue }
-    if ($cmd -and (Test-Path -LiteralPath $cmd.Source -PathType Leaf)) {
-        return $cmd.Source
+    foreach ($name in @('blender.exe', 'blender')) {
+        foreach ($dir in ($env:PATH -split ';')) {
+            if ([string]::IsNullOrWhiteSpace($dir)) { continue }
+            $cand = Join-Path $dir.Trim('"') $name
+            if (Test-Path -LiteralPath $cand -PathType Leaf) {
+                return $cand
+            }
+        }
     }
     return $null
 }
